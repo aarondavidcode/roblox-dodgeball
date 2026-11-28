@@ -50,6 +50,9 @@
       "DodgeballService": {
         "$path": "scripts/DodgeballService/DodgeballService.server.lua"
       },
+      "DodgeballDashService": {
+        "$path": "scripts/DodgeballDashService/DodgeballDashService.server.lua"
+      },
       "RoundService": {
         "$path": "scripts/RoundService/RoundService.server.lua"
       },
@@ -82,6 +85,9 @@
         "$ignoreUnknownInstances": true,
         "DodgeballThrowInput": {
           "$path": "scripts/DodgeballThrowInput/DodgeballThrowInput.client.lua"
+        },
+        "DodgeballDashClient": {
+          "$path": "scripts/DodgeballDashClient/DodgeballDashClient.client.lua"
         },
         "DodgeballOutClient": {
           "$path": "scripts/DodgeballOutClient/DodgeballOutClient.client.lua"

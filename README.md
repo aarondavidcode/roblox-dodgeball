@@ -13,6 +13,7 @@ The playable game is your **local Roblox place**. Git is the script source; the 
 | Teams | `TeamAutoBalance`, `LobbyService` | — | `DodgeballConfig` |
 | Lobby and matches | `LobbyService`, `LobbyPracticeBallService` | `LobbyJoinNextMatchClient` | `DodgeballConfig` |
 | Dodgeballs | `DodgeballService`, `DodgeballBallTemplate`, `DodgeballThrowerCollision`, `DodgeballOutCharacter`, `BallPhysicsAutoSetup` | `DodgeballThrowInput`, `BallPhysicsClient` | `DodgeballConfig`, `throw/DefaultThrow`, `ReplicatedStorage/BallPhysics` |
+| Dash | `DodgeballDashService` | `DodgeballDashClient` | `DASH_*` in `DodgeballConfig` |
 | Rounds | `RoundService` | `RoundStatusClient` (optional UI) | `DodgeballConfig` |
 
 **Typical flow:** Players wait on a **lobby spawn** → opt in to the next match → countdown → Red/Blue on arena pads → rounds until one team is all OUT → first to **3** round wins wins the match → back to lobby.
@@ -44,6 +45,8 @@ Instance **names** must match [`default.project.json`](default.project.json). Se
 | [scripts/DodgeballService/DodgeballService.server.lua](scripts/DodgeballService/DodgeballService.server.lua) | `ServerScriptService/DodgeballService` | Script | [DodgeballService.md](scripts/DodgeballService/DodgeballService.md) |
 | [scripts/throw/DefaultThrow/DefaultThrow.lua](scripts/throw/DefaultThrow/DefaultThrow.lua) | `ServerScriptService/throw/DefaultThrow` | ModuleScript | [DefaultThrow.md](scripts/throw/DefaultThrow/DefaultThrow.md) |
 | [scripts/DodgeballThrowInput/DodgeballThrowInput.client.lua](scripts/DodgeballThrowInput/DodgeballThrowInput.client.lua) | `StarterPlayer/StarterPlayerScripts/DodgeballThrowInput` | LocalScript | [DodgeballThrowInput.md](scripts/DodgeballThrowInput/DodgeballThrowInput.md) |
+| [scripts/DodgeballDashService/DodgeballDashService.server.lua](scripts/DodgeballDashService/DodgeballDashService.server.lua) | `ServerScriptService/DodgeballDashService` | Script | [DodgeballDashService.md](scripts/DodgeballDashService/DodgeballDashService.md) |
+| [scripts/DodgeballDashClient/DodgeballDashClient.client.lua](scripts/DodgeballDashClient/DodgeballDashClient.client.lua) | `StarterPlayer/StarterPlayerScripts/DodgeballDashClient` | LocalScript | [DodgeballDashClient.md](scripts/DodgeballDashClient/DodgeballDashClient.md) |
 | [scripts/RoundService/RoundService.server.lua](scripts/RoundService/RoundService.server.lua) | `ServerScriptService/RoundService` | Script | [RoundService.md](scripts/RoundService/RoundService.md) |
 | [scripts/RoundStatusClient/RoundStatusClient.client.lua](scripts/RoundStatusClient/RoundStatusClient.client.lua) | `StarterGui/RoundStatus/RoundStatusClient` | LocalScript | [RoundStatusClient.md](scripts/RoundStatusClient/RoundStatusClient.md) |
 | [scripts/LobbyService/LobbyService.server.lua](scripts/LobbyService/LobbyService.server.lua) | `ServerScriptService/LobbyService` | Script | [LobbyService.md](scripts/LobbyService/LobbyService.md) |

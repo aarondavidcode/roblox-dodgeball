@@ -18,6 +18,8 @@ Each folder has a colocated `*.md` for Explorer paths and what you build in the 
 | [DodgeballService/](DodgeballService/DodgeballService.md) | [DodgeballService.md](DodgeballService/DodgeballService.md) |
 | [throw/DefaultThrow/](throw/DefaultThrow/DefaultThrow.md) | [DefaultThrow.md](throw/DefaultThrow/DefaultThrow.md) |
 | [DodgeballThrowInput/](DodgeballThrowInput/DodgeballThrowInput.md) | [DodgeballThrowInput.md](DodgeballThrowInput/DodgeballThrowInput.md) |
+| [DodgeballDashService/](DodgeballDashService/DodgeballDashService.md) | [DodgeballDashService.md](DodgeballDashService/DodgeballDashService.md) |
+| [DodgeballDashClient/](DodgeballDashClient/DodgeballDashClient.md) | [DodgeballDashClient.md](DodgeballDashClient/DodgeballDashClient.md) |
 | [RoundService/](RoundService/RoundService.md) | [RoundService.md](RoundService/RoundService.md) |
 | [RoundStatusClient/](RoundStatusClient/RoundStatusClient.md) | [RoundStatusClient.md](RoundStatusClient/RoundStatusClient.md) |
 | [LobbyService/](LobbyService/LobbyService.md) | [LobbyService.md](LobbyService/LobbyService.md) |

@@ -51,6 +51,7 @@ Paste from [DodgeballConfig.lua](./DodgeballConfig.lua).
 | `PICKUP_MAX_SPEED`, `THROW_IMPULSE`, `CARRY_OFFSET`, `PICKUP_COOLDOWN_SECONDS`, aim/hold keys | Shared pickup, throw, and carry feel (arena + lobby) |
 | `ACTIVE_THROW_PROFILE` | Module name under `ServerScriptService/throw/` (default `Default`) |
 | `REMOTES_FOLDER_NAME`, `THROW_REMOTE_NAME`, `DROP_REMOTE_NAME` | Remote folder, throw, and voluntary drop event names |
+| `DASH_REMOTE_NAME`, `DASH_SPEED`, `DASH_DISTANCE`, `DASH_COOLDOWN_SECONDS` | Player dash burst — see [DodgeballDashService.md](../DodgeballDashService/DodgeballDashService.md) |
 | `ROUND_INTERMISSION_SECONDS`, `TEAM_NAMES`, `ROUND_TIE_RESET_DELAY_SECONDS` | Round pacing |
 | `ROUND_STATUS_FOLDER_NAME` | Folder name for match/round UI data |
 | `DEFAULT_WALK_SPEED`, `DEFAULT_JUMP_POWER`, `OUT_BALL_COLLIDE_GRACE_SECONDS`, `ARENA_COLLISION_TAG`, `ARENA_COLLISION_GROUP`, `OUT_RAGDOLL_TIP_IMPULSE`, `OUT_STRAY_RESPAWN_FALLBACK` | OUT ragdoll / collision / respawn behavior |
@@ -63,4 +64,4 @@ Paste from [DodgeballConfig.lua](./DodgeballConfig.lua).
 
 ## Related scripts
 
-Requires nothing at load time. Required by **TeamAutoBalance**, **DodgeballBallTemplate**, **DodgeballThrowerCollision**, **DodgeballOutCharacter**, **DodgeballService**, **LobbyPracticeBallService**, **RoundService**, **LobbyService**, **DefaultThrow**, **BallPhysicsAutoSetup**, and indirectly by client scripts (names must stay in sync).
+Requires nothing at load time. Required by **TeamAutoBalance**, **DodgeballBallTemplate**, **DodgeballThrowerCollision**, **DodgeballOutCharacter**, **DodgeballService**, **DodgeballDashService**, **LobbyPracticeBallService**, **RoundService**, **LobbyService**, **DefaultThrow**, **BallPhysicsAutoSetup**, and indirectly by client scripts (names must stay in sync).

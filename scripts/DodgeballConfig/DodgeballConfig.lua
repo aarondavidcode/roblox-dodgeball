@@ -118,6 +118,20 @@ local DodgeballConfig = {
 	-- Client asks server to release a held ball without throwing (drop key).
 	DROP_REMOTE_NAME = "RequestDropBall",
 
+	-- === Player dash (velocity burst) ===
+
+	-- Client fires this RemoteEvent; server applies dash along move direction (or facing when idle).
+	DASH_REMOTE_NAME = "RequestDash",
+
+	-- Horizontal burst speed (studs/s) while dashing.
+	DASH_SPEED = 100,
+
+	-- Travel distance (studs) before the dash ends.
+	DASH_DISTANCE = 16,
+
+	-- Seconds before the same player can dash again (mirrored on DodgeballRemotes for UI).
+	DASH_COOLDOWN_SECONDS = 4,
+
 	-- How far the ball sits from the hand while carried.
 	CARRY_OFFSET = Vector3.new(0, 0, -1.5),
 

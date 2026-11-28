@@ -15,6 +15,7 @@
 | `scripts/DodgeballBallVisualEffectsConfig/DodgeballBallVisualEffectsConfig.lua` | `ServerScriptService/DodgeballBallVisualEffectsConfig` | ModuleScript |
 | `scripts/TeamAutoBalance/TeamAutoBalance.server.lua` | `ServerScriptService/TeamAutoBalance` | Script |
 | `scripts/DodgeballService/DodgeballService.server.lua` | `ServerScriptService/DodgeballService` | Script |
+| `scripts/DodgeballDashService/DodgeballDashService.server.lua` | `ServerScriptService/DodgeballDashService` | Script |
 | `scripts/RoundService/RoundService.server.lua` | `ServerScriptService/RoundService` | Script |
 | `scripts/LobbyService/LobbyService.server.lua` | `ServerScriptService/LobbyService` | Script |
 | `scripts/LobbyPracticeBallService/LobbyPracticeBallService.server.lua` | `ServerScriptService/LobbyPracticeBallService` | Script |
@@ -23,6 +24,7 @@
 | `scripts/BallPhysicsAutoSetup/BallPhysicsAutoSetup.server.lua` | `ServerScriptService/BallPhysicsAutoSetup` | Script |
 | `scripts/throw/DefaultThrow/DefaultThrow.lua` | `ServerScriptService/throw/DefaultThrow` | ModuleScript |
 | `scripts/DodgeballThrowInput/DodgeballThrowInput.client.lua` | `StarterPlayer/StarterPlayerScripts/DodgeballThrowInput` | LocalScript |
+| `scripts/DodgeballDashClient/DodgeballDashClient.client.lua` | `StarterPlayer/StarterPlayerScripts/DodgeballDashClient` | LocalScript |
 | `scripts/DodgeballOutClient/DodgeballOutClient.client.lua` | `StarterPlayer/StarterPlayerScripts/DodgeballOutClient` | LocalScript |
 | `scripts/LobbyJoinNextMatchClient/LobbyJoinNextMatchClient.client.lua` | `StarterPlayer/StarterPlayerScripts/LobbyJoinNextMatchClient` | LocalScript |
 | `scripts/BallPhysicsClient/BallPhysicsClient.client.lua` | `StarterPlayer/StarterPlayerScripts/BallPhysicsClient` | LocalScript |
