@@ -20,6 +20,7 @@ Paste from [DodgeballThrowerCollision.lua](./DodgeballThrowerCollision.lua).
 |----------|------|
 | `assignBallCollisionGroup(part)` | Tag a ball Part with `DodgeballBall` |
 | `beginThrowerGrace(player, ball?)` | Start no-collide for this thrower; optional ball gets the ball group at release |
+| `revertThrowerGrace(player)` | End thrower no-collide early (e.g. when eliminated) |
 
 **DodgeballService** and **LobbyPracticeBallService** call `beginThrowerGrace` from `releaseBallForThrow` so throws and max-hold rolls share the same behavior.
 

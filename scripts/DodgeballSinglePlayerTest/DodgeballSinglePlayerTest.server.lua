@@ -41,6 +41,9 @@ local function parseNpcCount(message: string): number?
 	if lower == "/testhelp" or lower == "/testmatch help" then
 		return -1
 	end
+	if lower == "/testout" or lower == "/outself" then
+		return -2
+	end
 	return nil
 end
 
@@ -67,9 +70,30 @@ end
 
 local function sendHelp(player: Player)
 	warn(
-		`{PREFIX} Commands (studio debug): /testmatch [npcCount], /starttest [npcCount] — default {DEFAULT_NPC_COUNT}, max {MAX_NPC_COUNT}. Set SINGLE_PLAYER_TESTING in DodgeballDebugConfig.`
+		`{PREFIX} Commands (studio debug): /testmatch [npcCount], /starttest [npcCount], /testout — default NPC count {DEFAULT_NPC_COUNT}, max {MAX_NPC_COUNT}. Set SINGLE_PLAYER_TESTING in DodgeballDebugConfig.`
 	)
 	player:SetAttribute("LastTestMatchHint", workspace:GetServerTimeNow())
+end
+
+local function debugEliminateSelf(player: Player): boolean
+	local bridge = ServerScriptService:FindFirstChild("DodgeballRoundBridge")
+	if not bridge then
+		warn(`{PREFIX} DodgeballRoundBridge missing — is DodgeballService loaded?`)
+		return false
+	end
+	local bindable = bridge:FindFirstChild("DebugEliminatePlayer")
+	if not bindable or not bindable:IsA("BindableFunction") then
+		warn(`{PREFIX} DebugEliminatePlayer missing — sync DodgeballService via Rojo (default.project.json).`)
+		return false
+	end
+	local ok, result = pcall(function()
+		return (bindable :: BindableFunction):Invoke(player)
+	end)
+	if not ok then
+		warn(`{PREFIX} DebugEliminatePlayer failed: {result}`)
+		return false
+	end
+	return result == true
 end
 
 local function onPlayerChatted(player: Player, message: string)
@@ -79,6 +103,18 @@ local function onPlayerChatted(player: Player, message: string)
 	end
 	if parsed == -1 then
 		sendHelp(player)
+		return
+	end
+	if parsed == -2 then
+		if not singlePlayerTestingEnabled() then
+			warn(`{PREFIX} {player.Name}: single-player testing is off (DodgeballDebugConfig.SINGLE_PLAYER_TESTING).`)
+			return
+		end
+		if debugEliminateSelf(player) then
+			warn(`{PREFIX} {player.Name} is OUT (debug) — same path as ball elimination; round may reset.`)
+		else
+			warn(`{PREFIX} {player.Name}: /testout failed — must be InMatch, on a team, not already OUT.`)
+		end
 		return
 	end
 	if not singlePlayerTestingEnabled() then

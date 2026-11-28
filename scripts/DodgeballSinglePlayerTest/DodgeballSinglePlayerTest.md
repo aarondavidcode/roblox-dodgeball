@@ -8,12 +8,12 @@
 |--------|------|------|
 | `DodgeballSinglePlayerTest` | `ServerScriptService/DodgeballSinglePlayerTest` | **Script** |
 
-Paste from [DodgeballSinglePlayerTest.server.lua](./DodgeballSinglePlayerTest.server.lua).
+**Source:** `scripts/DodgeballSinglePlayerTest/DodgeballSinglePlayerTest.server.lua` — synced via [`default.project.json`](../../default.project.json).
 
 ## Setup
 
-1. Set **`SINGLE_PLAYER_TESTING = true`** in [DodgeballDebugConfig](../DodgeballDebugConfig/DodgeballDebugConfig.md).
-2. Paste **LobbyService**, **TeamAutoBalance**, **DodgeballService**, **RoundService**, **DodgeballMatchNpc**, and this script (or sync via Rojo).
+1. Set **`SINGLE_PLAYER_TESTING = true`** in [DodgeballDebugConfig](../DodgeballDebugConfig/DodgeballDebugConfig.md) and sync with Rojo.
+2. `rojo serve` + Studio **Connect** (all server scripts must be in [rojo-manifest.md](../../docs/rojo-manifest.md)).
 3. Play with **F5** (one client).
 
 ## Commands
@@ -24,6 +24,7 @@ Paste from [DodgeballSinglePlayerTest.server.lua](./DodgeballSinglePlayerTest.se
 | `/testmatch 5` | Start match with **5** NPCs (1–15) |
 | `/starttest` / `/starttest 7` | Alias for `/testmatch` |
 | `/testhelp` | Prints command summary to **Output** |
+| `/testout` / `/outself` | During **InMatch**, eliminate yourself like a valid ball hit; if only NPCs remain on your team, they are eliminated too so the round can reset |
 
 Match must be in **Lobby** phase. NPCs are removed when the match returns to lobby.
 

@@ -94,6 +94,11 @@ function DodgeballThrowerCollision.beginThrowerGrace(player: Player, ball: BaseP
 	end)
 end
 
+function DodgeballThrowerCollision.revertThrowerGrace(player: Player)
+	graceToken[player] = (graceToken[player] or 0) + 1
+	revertThrowerCollision(player)
+end
+
 Players.PlayerRemoving:Connect(function(player)
 	graceToken[player] = nil
 	revertThrowerCollision(player)

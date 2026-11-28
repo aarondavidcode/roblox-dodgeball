@@ -53,7 +53,7 @@ Paste from [DodgeballConfig.lua](./DodgeballConfig.lua).
 | `REMOTES_FOLDER_NAME`, `THROW_REMOTE_NAME`, `DROP_REMOTE_NAME` | Remote folder, throw, and voluntary drop event names |
 | `ROUND_INTERMISSION_SECONDS`, `TEAM_NAMES`, `ROUND_TIE_RESET_DELAY_SECONDS` | Round pacing |
 | `ROUND_STATUS_FOLDER_NAME` | Folder name for match/round UI data |
-| `DEFAULT_WALK_SPEED`, `DEFAULT_JUMP_POWER`, `OUT_STRAY_RESPAWN_FALLBACK` | OUT / respawn behavior |
+| `DEFAULT_WALK_SPEED`, `DEFAULT_JUMP_POWER`, `OUT_BALL_COLLIDE_GRACE_SECONDS`, `ARENA_COLLISION_TAG`, `ARENA_COLLISION_GROUP`, `OUT_RAGDOLL_TIP_IMPULSE`, `OUT_STRAY_RESPAWN_FALLBACK` | OUT ragdoll / collision / respawn behavior |
 | `LOBBY_COUNTDOWN_SECONDS`, `MATCH_POINTS_TO_WIN` | Lobby timer and match length |
 | `LOBBY_SPAWN_NAME`, `LOBBY_SPAWN_TAG` | How **LobbyService** finds the lobby pad |
 | `JOIN_NEXT_MATCH_ATTR`, `SET_JOIN_NEXT_MATCH_REMOTE_NAME` | Opt-in queue |
@@ -63,4 +63,4 @@ Paste from [DodgeballConfig.lua](./DodgeballConfig.lua).
 
 ## Related scripts
 
-Requires nothing at load time. Required by **TeamAutoBalance**, **DodgeballBallTemplate**, **DodgeballThrowerCollision**, **DodgeballService**, **LobbyPracticeBallService**, **RoundService**, **LobbyService**, **DefaultThrow**, **BallPhysicsAutoSetup**, and indirectly by client scripts (names must stay in sync).
+Requires nothing at load time. Required by **TeamAutoBalance**, **DodgeballBallTemplate**, **DodgeballThrowerCollision**, **DodgeballOutCharacter**, **DodgeballService**, **LobbyPracticeBallService**, **RoundService**, **LobbyService**, **DefaultThrow**, **BallPhysicsAutoSetup**, and indirectly by client scripts (names must stay in sync).

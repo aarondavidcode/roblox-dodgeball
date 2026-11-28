@@ -1,5 +1,5 @@
 -- Studio setup: DodgeballService.md
--- Paste as Script named DodgeballService under ServerScriptService.
+-- Studio setup: DodgeballService.md — synced via Rojo (default.project.json).
 -- Needs DodgeballConfig (ModuleScript), throw/DefaultThrow (ModuleScript), and Workspace/Dodgeballs.
 --
 -- Eliminations during a live throw use server physics contact: .Touched and GetTouchingParts
@@ -271,6 +271,34 @@ local startAimingRemote = getStartAimingRemote()
 local dropRemote = getDropBallRemote()
 publishClientTunables()
 
+type OutCharacterModule = {
+	applyToCharacter: (Player, Model) -> (),
+	clearPlayer: (Player) -> (),
+}
+
+local NOOP_OUT_CHARACTER: OutCharacterModule = {
+	applyToCharacter = function() end,
+	clearPlayer = function() end,
+}
+
+local function loadOutCharacterModule(): OutCharacterModule
+	local child = ServerScriptService:FindFirstChild("DodgeballOutCharacter")
+	if not child or not child:IsA("ModuleScript") then
+		warn(
+			"[DodgeballService] DodgeballOutCharacter missing from place — add to default.project.json and reconnect Rojo. OUT ragdoll disabled until synced."
+		)
+		return NOOP_OUT_CHARACTER
+	end
+	local ok, loaded = pcall(require, child)
+	if not ok or type(loaded) ~= "table" then
+		warn(`[DodgeballService] DodgeballOutCharacter failed to load ({loaded}) — OUT ragdoll disabled.`)
+		return NOOP_OUT_CHARACTER
+	end
+	return loaded :: OutCharacterModule
+end
+
+local OutCharacter = loadOutCharacterModule()
+
 local function isPlayerOut(player: Player): boolean
 	return player:GetAttribute("IsOut") == true
 end
@@ -452,31 +480,6 @@ local function applyOutRespawnGate(_player: Player)
 	-- Global Players.CharacterAutoLoads = false handles auto-respawn; IsOut gates explicit LoadCharacter.
 end
 
-local function destroyOutCharacterWhenReady(player: Player, character: Model)
-	task.defer(function()
-		if player:GetAttribute("IsOut") ~= true then
-			return
-		end
-		if player.Character == character and character.Parent then
-			character:Destroy()
-		end
-	end)
-end
-
-local function hookOutHumanoidDeath(player: Player, character: Model)
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if not humanoid then
-		return
-	end
-	humanoid.Died:Connect(function()
-		if player:GetAttribute("IsOut") ~= true then
-			return
-		end
-		setPlayerCharacterAutoLoads(player, false)
-		destroyOutCharacterWhenReady(player, character)
-	end)
-end
-
 local function handleStrayOutCharacterAfterDelay(player: Player)
 	task.delay(0.2, function()
 		if player:GetAttribute("IsOut") ~= true then
@@ -494,23 +497,19 @@ local function handleStrayOutCharacterAfterDelay(player: Player)
 		if typeof(fallback) == "string" and fallback == "lobby" then
 			warn(`[DodgeballService] Stray OUT respawn for {player.Name} — sideline to lobby (fallback).`)
 			sidelineOutPlayerViaBridge(player)
+			OutCharacter.applyToCharacter(player, character)
 			return
 		end
-		character:Destroy()
+		OutCharacter.applyToCharacter(player, character)
 	end)
 end
 
-local function suppressOutPlayerCharacter(player: Player, character: Model)
+local function applyOutPlayerCharacter(player: Player, character: Model)
 	if player:GetAttribute("IsOut") ~= true then
 		return
 	end
 	setPlayerCharacterAutoLoads(player, false)
-	hookOutHumanoidDeath(player, character)
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if humanoid and humanoid.Health > 0 then
-		humanoid.Health = 0
-	end
-	destroyOutCharacterWhenReady(player, character)
+	OutCharacter.applyToCharacter(player, character)
 	handleStrayOutCharacterAfterDelay(player)
 end
 
@@ -525,7 +524,7 @@ local function setPlayerOut(player: Player)
 	setPlayerCharacterAutoLoads(player, false)
 	local character = player.Character
 	if character then
-		suppressOutPlayerCharacter(player, character)
+		applyOutPlayerCharacter(player, character)
 	end
 	if playerEliminatedEvent then
 		playerEliminatedEvent:Fire(player)
@@ -534,8 +533,8 @@ end
 
 local function clearPlayerOutIfNewLife(player: Player, character: Model)
 	if player:GetAttribute("IsOut") == true then
-		-- OUT mid-round: no Roblox auto-respawn (Players.CharacterAutoLoads = false); destroy stray bodies or sideline fallback.
-		suppressOutPlayerCharacter(player, character)
+		-- OUT mid-round: ragdoll stray bodies in place (or sideline fallback) until round reset.
+		applyOutPlayerCharacter(player, character)
 		return
 	end
 	setPlayerCharacterAutoLoads(player, true)
@@ -1091,6 +1090,7 @@ end
 
 local function clearEveryPlayerOut()
 	for _, player in Players:GetPlayers() do
+		OutCharacter.clearPlayer(player)
 		player:SetAttribute("IsOut", false)
 		setPlayerCharacterAutoLoads(player, true)
 		clearHoldPenaltyForPlayer(player)
@@ -1206,6 +1206,41 @@ local function wireRoundBridge()
 	local resetFn = ensureBindableFunction(bridge, "ResetBallsToSpawn")
 	resetFn.OnInvoke = function()
 		resetEveryBallToSpawn()
+		return true
+	end
+
+	local function teamHasActiveHumanMember(team: Team, skipPlayer: Player?): boolean
+		for _, other in Players:GetPlayers() do
+			if other == skipPlayer then
+				continue
+			end
+			if other.Team == team and isMatchParticipant(other) and not isPlayerOut(other) then
+				return true
+			end
+		end
+		return false
+	end
+
+	local debugOutFn = ensureBindableFunction(bridge, "DebugEliminatePlayer")
+	debugOutFn.OnInvoke = function(target: unknown)
+		if typeof(target) ~= "Instance" or not target:IsA("Player") then
+			return false
+		end
+		local player = target :: Player
+		if getMatchPhase() ~= "InMatch" then
+			return false
+		end
+		if not isMatchParticipant(player) or isPlayerOut(player) then
+			return false
+		end
+		local team = player.Team
+		setPlayerOut(player)
+		if team and not teamHasActiveHumanMember(team) and MatchNpc.teamHasActiveMember(team.Name) then
+			local npcOuts = MatchNpc.eliminateAllActiveOnTeam(team.Name)
+			if npcOuts > 0 then
+				warn(`[DodgeballService] testout: {npcOuts} NPC teammate(s) on {team.Name} eliminated — team fully OUT.`)
+			end
+		end
 		return true
 	end
 end

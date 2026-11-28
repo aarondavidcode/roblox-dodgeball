@@ -1,0 +1,32 @@
+---
+description: Rojo is the only script deployment path; keep default.project.json complete
+alwaysApply: true
+---
+
+# Rojo — source of truth for all Luau
+
+This project **does not** copy-paste scripts into Studio. **All** gameplay Luau lives under `scripts/` and reaches Studio only through **[`default.project.json`](../../default.project.json)** + **`rojo serve`** + the Studio Rojo plugin.
+
+## When adding or renaming a script
+
+1. Create or edit the file under `scripts/<Name>/` (use `*.server.lua`, `*.client.lua`, or plain `*.lua` per [docs/rojo-studio-sync.md](../../docs/rojo-studio-sync.md)).
+2. **Add or update the matching entry in `default.project.json`** at the correct Explorer path (same **instance name** as `WaitForChild` / `require` expects).
+3. Update that script’s colocated `*.md` (Explorer path, human-built place objects) — not paste steps.
+4. If the script appears in [`README.md`](../../README.md) scripts table, add or update the row.
+5. Run **`bash scripts/check-rojo-sync.sh`** from repo root; fix any reported gaps before finishing the task.
+
+## Do not
+
+- Tell users to “re-paste” or manually copy Luau into Studio (say **reconnect Rojo** or **fix `default.project.json`** instead).
+- Add a parallel `src/` tree outside `scripts/` for game code.
+- Commit a full `.rbxl`/`.rbxlx` place file.
+
+## Runtime vs repo
+
+Arena, teams, spawns, and most UI chrome are built in the **local place** and stay out of git. Rojo syncs **only** what `default.project.json` maps.
+
+## Agent reference
+
+- Playbook: [`.cursor/AGENTS.md`](../AGENTS.md)
+- Full path list: [`docs/rojo-manifest.md`](../../docs/rojo-manifest.md)
+- Human workflow: [`docs/rojo-studio-sync.md`](../../docs/rojo-studio-sync.md)

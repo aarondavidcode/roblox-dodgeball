@@ -99,7 +99,7 @@ local function attachRemotes(folder: Folder)
 	else
 		if not warnedMissingThrow then
 			warnedMissingThrow = true
-			warn(`{SCRIPT_TAG} RequestThrow RemoteEvent missing — re-paste DodgeballService from the repo.`)
+			warn(`{SCRIPT_TAG} RequestThrow RemoteEvent missing — sync DodgeballService via Rojo from the repo.`)
 		end
 	end
 	local startAiming = folder:WaitForChild("StartAiming", 30)
@@ -109,7 +109,7 @@ local function attachRemotes(folder: Folder)
 		if not warnedMissingStartAiming then
 			warnedMissingStartAiming = true
 			warn(
-				`{SCRIPT_TAG} StartAiming RemoteEvent missing — re-paste DodgeballService from the repo (needed for hold rules).`
+				`{SCRIPT_TAG} StartAiming RemoteEvent missing — sync DodgeballService via Rojo from the repo (needed for hold rules).`
 			)
 		end
 	end
@@ -133,7 +133,7 @@ local function attachRemotes(folder: Folder)
 			end
 			warnedMissingDrop = true
 			warn(
-				`{SCRIPT_TAG} RequestDropBall RemoteEvent missing — re-paste DodgeballService on the server (drop needs the new remote).`
+				`{SCRIPT_TAG} RequestDropBall RemoteEvent missing — sync DodgeballService via Rojo on the server (drop needs the new remote).`
 			)
 			if dropConn then
 				dropConn:Disconnect()
@@ -585,7 +585,7 @@ local function fireThrow(powerRatio: number)
 	if not throwRemote then
 		if not warnedMissingThrow then
 			warnedMissingThrow = true
-			warn(`{SCRIPT_TAG} Cannot throw — RequestThrow remote missing. Re-paste DodgeballService.`)
+			warn(`{SCRIPT_TAG} Cannot throw — RequestThrow remote missing. Sync DodgeballService via Rojo.`)
 		end
 		endAimUi()
 		return
@@ -621,7 +621,7 @@ local function requestDropBall()
 	if not dropRemote then
 		if not warnedMissingDrop then
 			warnedMissingDrop = true
-			warn(`{SCRIPT_TAG} Cannot drop — RequestDropBall remote missing. Re-paste DodgeballService.`)
+			warn(`{SCRIPT_TAG} Cannot drop — RequestDropBall remote missing. Sync DodgeballService via Rojo.`)
 		end
 		return
 	end
@@ -646,7 +646,7 @@ local function fireStartAiming()
 	elseif not warnedMissingStartAiming then
 		warnedMissingStartAiming = true
 		warn(
-			`{SCRIPT_TAG} StartAiming remote missing — server may force roll on hold timeout. Re-paste DodgeballService.`
+			`{SCRIPT_TAG} StartAiming remote missing — server may force roll on hold timeout. Sync DodgeballService via Rojo.`
 		)
 	end
 end

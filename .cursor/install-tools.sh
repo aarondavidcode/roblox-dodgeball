@@ -75,3 +75,6 @@ selene --version
 stylua --version
 rojo --version
 echo "Luau tooling ready."
+if [[ -f "$(dirname "$0")/../scripts/check-rojo-sync.sh" ]]; then
+  bash "$(dirname "$0")/../scripts/check-rojo-sync.sh" || true
+fi

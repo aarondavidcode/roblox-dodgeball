@@ -148,6 +148,19 @@ local DodgeballConfig = {
 	DEFAULT_WALK_SPEED = 25,
 	DEFAULT_JUMP_POWER = 50,
 
+	-- Seconds after OUT that dodgeballs still physically hit the ragdoll; then no ball/player collision.
+	OUT_BALL_COLLIDE_GRACE_SECONDS = 1,
+
+	-- CollectionService tag on arena/lobby floor and walls (Models or BaseParts). Sets CollisionGroup
+	-- DodgeballArena so OUT ragdolls still collide with the world but not Default (other players).
+	ARENA_COLLISION_TAG = "DodgeballArena",
+
+	-- PhysicsService collision group name (do not rename casually once published).
+	ARENA_COLLISION_GROUP = "DodgeballArena",
+
+	-- ApplyImpulse on HumanoidRootPart when eliminated (helps tip into ragdoll). Set 0 to skip.
+	OUT_RAGDOLL_TIP_IMPULSE = 30,
+
 	-- If a stray character still appears while OUT mid-match, "destroy" removes it (default).
 	-- "lobby" teleports to LobbySpawn as sideline spectator (still IsOut, no throw) until round reset.
 	OUT_STRAY_RESPAWN_FALLBACK = "destroy",

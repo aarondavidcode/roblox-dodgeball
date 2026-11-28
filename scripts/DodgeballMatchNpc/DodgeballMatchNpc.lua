@@ -13,6 +13,49 @@ local Workspace = game:GetService("Workspace")
 
 local Config = require(ServerScriptService:WaitForChild("DodgeballConfig"))
 
+type OutCharacterModule = {
+	applyToNpc: (Model) -> (),
+	clearNpc: (Model) -> (),
+	restoreNpc: (Model) -> (),
+}
+
+local NOOP_OUT_CHARACTER: OutCharacterModule = {
+	applyToNpc = function() end,
+	clearNpc = function() end,
+	restoreNpc = function() end,
+}
+
+local outCharacterModule: OutCharacterModule? = nil
+local outCharacterLoadWarned = false
+
+local function getOutCharacter(): OutCharacterModule
+	if outCharacterModule then
+		return outCharacterModule
+	end
+	local child = ServerScriptService:FindFirstChild("DodgeballOutCharacter")
+	if not child or not child:IsA("ModuleScript") then
+		if not outCharacterLoadWarned then
+			outCharacterLoadWarned = true
+			warn(
+				"[DodgeballMatchNpc] DodgeballOutCharacter missing — add to default.project.json and reconnect Rojo. NPC OUT ragdoll disabled until synced."
+			)
+		end
+		outCharacterModule = NOOP_OUT_CHARACTER
+		return outCharacterModule
+	end
+	local ok, loaded = pcall(require, child)
+	if not ok or type(loaded) ~= "table" then
+		if not outCharacterLoadWarned then
+			outCharacterLoadWarned = true
+			warn(`[DodgeballMatchNpc] DodgeballOutCharacter failed to load ({loaded}).`)
+		end
+		outCharacterModule = NOOP_OUT_CHARACTER
+		return outCharacterModule
+	end
+	outCharacterModule = loaded :: OutCharacterModule
+	return outCharacterModule
+end
+
 export type NpcRecord = {
 	sortId: number,
 	teamName: string?,
@@ -272,6 +315,9 @@ end
 
 function DodgeballMatchNpc.destroyAll()
 	for _, record in npcRecords do
+		if record.model then
+			getOutCharacter().clearNpc(record.model)
+		end
 		destroyModel(record.model)
 	end
 	table.clear(npcRecords)
@@ -381,6 +427,22 @@ local function fireEliminatedBridge()
 	end
 end
 
+function DodgeballMatchNpc.eliminateAllActiveOnTeam(teamName: string): number
+	local eliminated = 0
+	for _, record in npcRecords do
+		if not record.matchParticipant or record.isOut or record.teamName ~= teamName then
+			continue
+		end
+		local model = record.model
+		if not model or not model.Parent then
+			continue
+		end
+		DodgeballMatchNpc.eliminate(model)
+		eliminated += 1
+	end
+	return eliminated
+end
+
 function DodgeballMatchNpc.eliminate(npc: Model)
 	if DodgeballMatchNpc.isOut(npc) then
 		return
@@ -390,15 +452,21 @@ function DodgeballMatchNpc.eliminate(npc: Model)
 			record.isOut = true
 			record.walkToken += 1
 			stopWalkAnimation(npc)
-			npc:SetAttribute(ATTR_IS_OUT, true)
 			local humanoid = npc:FindFirstChildOfClass("Humanoid")
-			if humanoid and humanoid.Health > 0 then
-				humanoid.Health = 0
+			local hrp = npc:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if humanoid then
+				humanoid.WalkSpeed = 0
+				pcall(function()
+					humanoid:Move(Vector3.zero)
+				end)
+				if hrp then
+					pcall(function()
+						humanoid:MoveTo(hrp.Position)
+					end)
+				end
 			end
-			task.defer(function()
-				destroyModel(record.model)
-				record.model = nil
-			end)
+			npc:SetAttribute(ATTR_IS_OUT, true)
+			getOutCharacter().applyToNpc(npc)
 			warn(`[DodgeballMatchNpc] {npc.Name} is OUT.`)
 			fireEliminatedBridge()
 			return
@@ -410,11 +478,14 @@ function DodgeballMatchNpc.clearAllOuts()
 	for _, record in npcRecords do
 		record.isOut = false
 		record.walkToken += 1
-		if not record.model or not record.model.Parent then
-			record.model = createNpcModel(record)
-		end
-		if record.model then
+		if record.model and record.model.Parent then
+			getOutCharacter().restoreNpc(record.model)
 			record.model:SetAttribute(ATTR_IS_OUT, false)
+		else
+			record.model = createNpcModel(record)
+			if record.model then
+				record.model:SetAttribute(ATTR_IS_OUT, false)
+			end
 		end
 	end
 end
